@@ -6,8 +6,8 @@ namespace Content.Goobstation.Server.Boomerang;
 
 public sealed partial class RandomUnderwearPurchaseSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
 
     public override void Initialize()
     {
@@ -21,7 +21,7 @@ public sealed partial class RandomUnderwearPurchaseSystem : EntitySystem
         if (args.Variants.Count == 0)
             return;
 
-        var product = Spawn(_random.Pick(args.Variants), Transform(uid).Coordinates);
+        var product = SpawnAttachedTo(_random.Pick(args.Variants), Transform(uid).Coordinates);
 
         EntityManager.AddComponents(product, args.Mechanics, removeExisting: false);
         _hands.PickupOrDrop(uid, product);
