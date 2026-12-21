@@ -8,6 +8,7 @@ using Robust.Shared.Map;
 using Content.Trauma.Common.Throwing;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Item;
+using Content.Shared.Mobs.Components; // Open-Space
 
 namespace Content.Goobstation.Shared.Boomerang;
 
@@ -53,6 +54,15 @@ public sealed partial class BoomerangSystem : EntitySystem
 
     private void OnHit(Entity<BoomerangComponent> ent, ref ThrowDoHitEvent args)
     {
+        // Open-Space-Start
+        if (!ent.Comp.IsReturning &&
+            HasComp<PiercingBoomerangComponent>(ent) &&
+            HasComp<MobStateComponent>(args.Target))
+        {
+            return;
+        }
+        // Open-Space-End
+
         if (!TryComp(args.Thrown, out PhysicsComponent? body) || args.Component.Thrower is not { } thrower)
             return;
 
