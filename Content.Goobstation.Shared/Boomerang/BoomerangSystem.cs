@@ -39,6 +39,11 @@ public sealed partial class BoomerangSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnBeforeDamageOnHit(Entity<BoomerangComponent> ent, ref BeforeDamageOtherOnHitEvent args)
     {
+        // Open-Space-Start
+        if (HasComp<PiercingBoomerangComponent>(ent))
+            return;
+        // Open-Space-End
+
         if (ent.Comp.IsReturning)
             args.Cancelled = true;
     }
