@@ -1,6 +1,6 @@
 using Robust.Shared.Prototypes;
 
-namespace Content.Goobstation.Shared.Boomerang;
+namespace Content.Shared.Store;
 
 /// <summary>
 /// Raised when the Syndicate underwear boomerang is bought from an uplink.

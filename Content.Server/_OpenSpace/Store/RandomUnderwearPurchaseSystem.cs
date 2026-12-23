@@ -1,8 +1,8 @@
-using Content.Goobstation.Shared.Boomerang;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Store;
 using Robust.Shared.Random;
 
-namespace Content.Goobstation.Server.Boomerang;
+namespace Content.Server.Store.Systems;
 
 public sealed partial class RandomUnderwearPurchaseSystem : EntitySystem
 {
